@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace TwoPlayerTagGame.GameProject
 {
-    public static class RectangleExtenstions
+    public static class RectangleExtentions
     {
 
         public static Vector2 GetIntersectionDepth(this Rectangle rectA, Rectangle rectB)

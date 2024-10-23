@@ -42,6 +42,9 @@ namespace TwoPlayerTagGame.GameProject
         private Button LevelButton;
         private Texture2D LevelButtonSprite;
 
+        private Button MenuButton;
+        private Texture2D MenuButtonSprite;
+
         private string Map;
         private string MapName;
         private int MapCode;
@@ -71,6 +74,7 @@ namespace TwoPlayerTagGame.GameProject
             TextSprite = Content.Load<SpriteFont>("TextFont");
             PlayButtonSprite = Content.Load<Texture2D>("ButtonBorder");
             LevelButtonSprite = Content.Load<Texture2D>("ButtonBorder");
+            MenuButtonSprite = Content.Load<Texture2D>("WiderButtonBorder");
 
             #region PlayButton
 
@@ -83,8 +87,11 @@ namespace TwoPlayerTagGame.GameProject
 
             PlayButton.Click += (sender, e) =>
             {
-                string levelpath = string.Format("C:/Users/Harve/Documents/MonoGame Projects/2PlayerTagGame/{0}", Map);
-                var LevelFile = File.ReadAllText(levelpath);
+                CountdownTime = 30f;
+                Player1.Position = StartingPosition1;
+                Player2.Position = StartingPosition2;
+                
+                var LevelFile = File.ReadAllText(Map);
                 Data = JsonSerializer.Deserialize<LevelData>(LevelFile);
                 LoadTiles();
                 CurrentState = LevelState.Game;
@@ -103,6 +110,22 @@ namespace TwoPlayerTagGame.GameProject
                 MapCode++;
             };
 
+
+            #endregion
+
+            #region MenuButton
+
+            MenuButton = new Button(MenuButtonSprite, TextSprite)
+            {
+                Text = "Play Again"
+            };
+
+            MenuButton.SetPosition(Game1.GameWindowWidth / 2 - 25, Game1.GameWindowHeight / 2 + 50);
+
+            MenuButton.Click += (sender, e) =>
+            {
+                CurrentState = LevelState.Menu;
+            };
 
             #endregion
 
@@ -170,19 +193,19 @@ namespace TwoPlayerTagGame.GameProject
             switch (MapCode)
             {
                 case 0:
-                    Map = "Map1.json";
+                    Map = "../../../Content/Maps/Map1.json";
                     MapName = "Map 1";
                     break;
                 case 1:
-                    Map = "Map2.json";
+                    Map = "../../../Content/Maps/Map2.json";
                     MapName = "Map 2";
                     break;
                 case 2:
-                    Map = "Map3.json";
+                    Map = "../../../Content/Maps/Map3.json";
                     MapName = "Map 3";
                     break;
                 case 3:
-                    Map = "Map4.json";
+                    Map = "../../../Content/Maps/Map4.json";
                     MapName = "Map 4";
                     break;
                 case 4:
@@ -218,6 +241,7 @@ namespace TwoPlayerTagGame.GameProject
             }
             else if (CurrentState == LevelState.Gameover)
             {
+                MenuButton.Update(gameTime);
                 return;
             }
 
@@ -267,6 +291,7 @@ namespace TwoPlayerTagGame.GameProject
 
             if (CountdownTime < 0)
             {
+                MenuButton.Draw(gameTime, spriteBatch);
                 if (Player1.tagged == true)
                 {
                     spriteBatch.DrawString(TextSprite, "Player 2 Wins", new Vector2(500, 300), Color.Black);

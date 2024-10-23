@@ -249,7 +249,7 @@ namespace TwoPlayerTagGame.GameProject
                     if (collision != TileCollision.Passable)
                     {                       
                         Rectangle tileBounds = Level.GetBounds(x, y);
-                        Vector2 depth = RectangleExtenstions.GetIntersectionDepth(bounds, tileBounds);
+                        Vector2 depth = RectangleExtentions.GetIntersectionDepth(bounds, tileBounds);
                         if (depth != Vector2.Zero)
                         {
                             float absDepthX = Math.Abs(depth.X);
