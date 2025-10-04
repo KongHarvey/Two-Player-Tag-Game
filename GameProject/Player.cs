@@ -169,7 +169,7 @@ namespace TwoPlayerTagGame.GameProject
             Velocity.Y = Jump(gameTime, Velocity.Y);
 
             Velocity.X = MathHelper.Clamp(Velocity.X, -MaxMoveSpeed, MaxMoveSpeed);
-
+            
             if (isGrounded)
             {
                 Velocity.X *= GroundFriction;

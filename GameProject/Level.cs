@@ -132,7 +132,7 @@ namespace TwoPlayerTagGame.GameProject
 
             Player1 = new Player(Content, this, StartingPosition1, Keys.A, Keys.D, Keys.W, Keys.S, "Player 1");
             Player1.tagged = true;
-            Player2 = new Player(Content, this, StartingPosition2, Keys.J, Keys.L, Keys.I, Keys.K, "Player 2");
+            Player2 = new Player(Content, this, StartingPosition2, Keys.Left, Keys.Right, Keys.Up, Keys.Down, "Player 2");
 
         }
 
@@ -193,19 +193,19 @@ namespace TwoPlayerTagGame.GameProject
             switch (MapCode)
             {
                 case 0:
-                    Map = "../../../Content/Maps/Map1.json";
+                    Map = "Content/Maps/Map1.json";
                     MapName = "Map 1";
                     break;
                 case 1:
-                    Map = "../../../Content/Maps/Map2.json";
+                    Map = "Content/Maps/Map2.json";
                     MapName = "Map 2";
                     break;
                 case 2:
-                    Map = "../../../Content/Maps/Map3.json";
+                    Map = "Content/Maps/Map3.json";
                     MapName = "Map 3";
                     break;
                 case 3:
-                    Map = "../../../Content/Maps/Map4.json";
+                    Map = "Content/Maps/Map4.json";
                     MapName = "Map 4";
                     break;
                 case 4:
